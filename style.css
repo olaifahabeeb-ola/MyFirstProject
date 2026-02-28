@@ -1,0 +1,138 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body { background: #000; height: 100vh; display: flex; align-items: center; justify-content: center; }
+
+.container {
+    width: 850px; height: 500px;
+    background: #0a1118;
+    position: relative;
+    border: 1px solid #00f2fe;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
+}
+
+.layer {
+    position: absolute; width: 100%; height: 100%;
+    display: flex;
+    transition: clip-path 1.2s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.register-layer { z-index: 1; }
+.login-layer {
+    z-index: 2;
+    background: #0a1118;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.container.active .login-layer {
+    clip-path: polygon(100% 0%, 100% 0%, 100% 0%, 0% 0%);
+}
+
+.side { width: 50%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.blue-side { background: linear-gradient(135deg, #001f24, #00f2fe); color: white; }
+
+/* Input Groups & Icons */
+.input-group {
+    position: relative;
+    width: 100%;
+    margin: 10px 0;
+}
+
+.input-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #00f2fe;
+    font-size: 1.1rem;
+    pointer-events: none;
+    transition: 0.3s;
+    z-index: 10;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 12px 12px 45px;
+    background: #16212c;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 4px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #060c0c;
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+}
+
+.input-group input:focus + i {
+    color: #fff;
+    text-shadow: 0 0 8px #00f2fe;
+}
+
+/* ERROR SHAKE (Targets the group so icon shakes too) */
+.input-group.error-shake {
+    animation: shake 0.4s ease-in-out;
+}
+
+.input-group.error-shake input {
+    border-color: #ff4b2b !important;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+/* THE BUTTON (Cleaned & Black Text) */
+.btn { 
+    width: 100%; 
+    padding: 12px; 
+    background: #175054; /* Solid Cyan */
+    border: none; 
+    font-weight: 900; 
+    color: #000 !important; /* Pure Black Text */
+    cursor: pointer; 
+    margin-top: 15px; 
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    background: #045d65;
+    box-shadow: 0 0 20px #093c3f;
+    transform: translateY(-2px);
+}
+
+/* SPINNER */
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 3px solid rgba(0, 0, 0, 0.2);
+    border-top: 3px solid #000;
+    border-radius: 50%;
+    display: none; 
+    animation: spin 0.8s linear infinite;
+}
+
+.btn.loading .btn-text { display: none; }
+.btn.loading .spinner { display: block; }
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Layout Details */
+.login-layer .blue-side { clip-path: polygon(25% 0, 100% 0, 100% 100%, 0 100%); }
+.register-layer .blue-side { clip-path: polygon(0 0, 100% 0, 75% 100%, 0 100%); }
+form { width: 80%; color: white; }
+h1 { margin-bottom: 15px; font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; }
+span { color: #00f2fe; cursor: pointer; text-decoration: underline; font-weight: bold; }
